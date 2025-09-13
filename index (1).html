@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulário de Contato</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="wrap">
+      <div class="mb-6" style="text-align:center">
+        <h1>Fale conosco</h1>
+        <p class="lead">Preencha o formulário e retornaremos o quanto antes.</p>
+      </div>
+
+      <div id="banner" class="success" role="status" style="display:none">✅ Sua mensagem foi enviada com sucesso! Obrigado por entrar em contato.</div>
+
+      <form id="contato" class="card" novalidate>
+        <!-- Nome completo -->
+        <div class="mb-5">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input id="nome" name="nome" type="text" minlength="2" required placeholder="Ex.: Maria da Silva" aria-describedby="erro-nome" aria-invalid="false" />
+          <p id="erro-nome" class="error" role="alert"></p>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-5">
+          <label for="email">E-mail <span class="req">*</span></label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="nome@dominio.com" aria-describedby="erro-email" aria-invalid="false" />
+          <p id="erro-email" class="error" role="alert"></p>
+        </div>
+
+        <!-- Telefone (opcional) -->
+        <div class="mb-5">
+          <label for="telefone">Telefone (opcional)</label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" placeholder="Ex.: (11) 91234-5678" aria-describedby="erro-telefone" aria-invalid="false" />
+          <p id="erro-telefone" class="error" role="alert"></p>
+        </div>
+
+        <!-- Assunto -->
+        <div class="mb-5">
+          <label for="assunto">Assunto</label>
+          <select id="assunto" name="assunto">
+            <option value="">— Selecione —</option>
+            <option>Suporte</option>
+            <option>Orçamento</option>
+            <option>Parceria</option>
+            <option>Outros</option>
+          </select>
+        </div>
+
+        <!-- Mensagem -->
+        <div class="mb-6">
+          <label for="mensagem">Mensagem <span class="req">*</span></label>
+          <textarea id="mensagem" name="mensagem" rows="5" minlength="10" maxlength="2000" required placeholder="Escreva aqui sua mensagem com pelo menos 10 caracteres..." aria-describedby="erro-mensagem" aria-invalid="false"></textarea>
+          <div class="meta">
+            <span><span id="count">0</span> / 2000</span>
+            <p id="erro-mensagem" class="error" role="alert"></p>
+          </div>
+        </div>
+
+        <!-- Ações -->
+        <div class="row-actions">
+          <button id="enviar" class="btn-primary" type="submit" disabled>Enviar mensagem</button>
+          <button id="limpar" class="btn-outline" type="button">Limpar</button>
+        </div>
+
+        <p class="privacy">Ao enviar, você concorda com o processamento dos dados conforme nossa política de privacidade.</p>
+      </form>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
